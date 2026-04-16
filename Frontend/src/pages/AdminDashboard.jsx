@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Pencil, Trash2, Upload, LogOut, X, Save, Clock } from 'lucide-react';
 import { facultyData as initialData, departments, deptStyleMap } from '@/data/mockData';
 import GradientBlobs from '@/components/GradientBlobs';
+import TimetableUploadModal from '@/components/TimetableUploadModal';
 import { toast } from 'sonner';
 
 const AdminDashboard = () => {
@@ -140,7 +141,13 @@ const AdminDashboard = () => {
         </AnimatePresence>
 
         <AnimatePresence>
-          {showUpload && <UploadModal onClose={() => setShowUpload(false)} />}
+          {showUpload && (
+            <TimetableUploadModal 
+              onClose={() => setShowUpload(false)} 
+              faculty={faculty}
+              onUpdateFaculty={setFaculty}
+            />
+          )}
         </AnimatePresence>
       </div>
     </div>
@@ -241,47 +248,6 @@ const SlotManagerModal = ({ faculty, onSave, onClose }) => {
   );
 };
 
-const UploadModal = ({ onClose }) => {
-  const [uploaded, setUploaded] = useState(false);
-
-  const handleUpload = () => {
-    setTimeout(() => {
-      setUploaded(true);
-      toast.success('Timetable uploaded successfully!');
-    }, 1500);
-  };
-
-  return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} className="relative glass-card p-6 w-full max-w-md">
-        <div className="flex items-center justify-between mb-5">
-          <h2 className="font-display text-lg font-bold" style={{ color: 'var(--text-primary)' }}>Upload Timetable</h2>
-          <button onClick={onClose} className="p-1 hover:bg-white/10 rounded-lg"><X className="w-5 h-5" style={{ color: 'var(--text-muted)' }} /></button>
-        </div>
-        {!uploaded ? (
-          <div className="text-center py-8">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.05)', border: '2px dashed rgba(255,255,255,0.15)' }}>
-              <Upload className="w-7 h-7" style={{ color: 'var(--text-muted)' }} />
-            </div>
-            <p className="text-sm mb-1" style={{ color: 'var(--text-secondary)' }}>Drag & drop or click to upload</p>
-            <p className="text-xs mb-5" style={{ color: 'var(--text-muted)' }}>Supports CSV, XLSX</p>
-            <button onClick={handleUpload} className="btn-primary px-8 py-2.5 text-sm">Upload File</button>
-          </div>
-        ) : (
-          <div className="text-center py-8">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style={{ background: 'rgba(34,197,94,0.15)' }}>
-              <span className="text-3xl">✓</span>
-            </div>
-            <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>Timetable uploaded successfully!</p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>Schedules have been updated</p>
-            <button onClick={onClose} className="btn-primary px-8 py-2.5 text-sm mt-5">Done</button>
-          </div>
-        )}
-      </motion.div>
-    </motion.div>
-  );
-};
 
 const InputField = ({ label, value, onChange }) => (
   <div>
